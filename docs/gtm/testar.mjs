@@ -105,7 +105,8 @@ async function formulario(url, formId, rotulo) {
   await page.fill(`${f} [name="nome"]`, ' Ana  Maria Souza ');
   await page.fill(`${f} [name="telefone"]`, '(17) 99754-6177');
   await page.fill(`${f} [name="email"]`, 'Ana.Souza@Teste.com');
-  if (await tem('tipo_evento')) await page.selectOption(`${f} [name="tipo_evento"]`, 'Corporativo');
+  // a lista de tipos pode ser própria do cliente (config.json > tipo_evento_options): usa 'Corporativo' se existir, senão a 1ª opção
+  if (await tem('tipo_evento')) { const sel = `${f} [name="tipo_evento"]`; const tem1 = await page.locator(`${sel} option[value="Corporativo"]`).count(); await page.selectOption(sel, tem1 ? 'Corporativo' : { index: 1 }); }
   if (await tem('data_evento')) await page.$eval(`${f} [name="data_evento"]`, (el) => { el.value = '20/12/2026'; });
   if (await tem('convidados')) await page.fill(`${f} [name="convidados"]`, '150');
   for (const s of await page.$$(`${f} select[required]`)) if (!(await s.inputValue())) await s.selectOption({ index: 1 });

@@ -5,7 +5,7 @@
   "client": "Fairbanks",
   "environment": "production",
   "tracking": {
-    "gtm_id": "",
+    "gtm_id": "GTM-TTJSKKJ5",
     "enabled": true
   },
   "whatsapp": {
