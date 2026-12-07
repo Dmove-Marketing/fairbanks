@@ -7,7 +7,6 @@ import { getPreset } from '../scripts/form-presets';
 
 const lead = config.forms['lead-form'];
 const overrides = lead as { omit_fields?: string[]; tipo_evento_options?: { value: string; label: string }[] };
-const preset = getPreset(lead.preset, overrides.omit_fields, overrides.tipo_evento_options);
 
 // Ordem e grid do design. Campo que não estiver aqui (ex.: novo no preset) vai para o fim, em linha inteira.
 const ordem = ['empresa', 'nome', 'telefone', 'email', 'data_evento', 'convidados', 'tipo_evento', 'detalhes_adicionais'];
@@ -22,7 +21,6 @@ const layout: Record<string, string> = {
   detalhes_adicionais: 'campo-inteiro',
 };
 const pos = (name: string) => (ordem.indexOf(name) === -1 ? 99 : ordem.indexOf(name));
-const campos = [...preset].sort((a, b) => pos(a.name) - pos(b.name));
 
 // Placeholders do design que diferem do preset
 const placeholders: Record<string, string> = {
@@ -38,10 +36,41 @@ const extras: Record<string, Record<string, string>> = {
 };
 // Opcional: valor do tipo de evento já selecionado (ex.: LP de 15 anos abre em "15 Anos").
 // Sem a prop, o select abre no placeholder "Selecione o tipo de evento".
+// As demais props só são usadas quando a página tem um 2º formulário (ex.: formulário na hero):
+// cada um precisa de formId, id e prefixo próprios (o GTM lê os dados por form[data-form-id="..."]).
 interface Props {
   tipoPadrao?: string;
+  /** id do <form> no DOM */
+  id?: string;
+  /** data-form-id (vai no webhook e no dataLayer) */
+  formId?: string;
+  /** prefixo dos ids dos campos, para não repetir id na página */
+  prefixo?: string;
+  /** classes extras no <form> e modificador no wrapper */
+  variante?: string;
+  /** campos a esconder só neste formulário, além do omit_fields do config */
+  omitir?: string[];
+  botao?: string;
+  placeholderDetalhes?: string;
 }
-const { tipoPadrao } = Astro.props;
+const {
+  tipoPadrao,
+  id = 'form-contato',
+  formId = lead.id,
+  prefixo = '',
+  variante,
+  omitir = [],
+  botao = 'Enviar solicitação',
+  placeholderDetalhes,
+} = Astro.props;
+
+const preset = getPreset(lead.preset, [...(overrides.omit_fields ?? []), ...omitir], overrides.tipo_evento_options);
+const campos = [...preset].sort((a, b) => pos(a.name) - pos(b.name));
+if (placeholderDetalhes) placeholders.detalhes_adicionais = placeholderDetalhes;
+
+const sucessoId = id === 'form-contato' ? 'form-sucesso' : `${id}-sucesso`;
+const msgId = id === 'form-contato' ? 'contatoFormMsg' : `${id}-FormMsg`;
+const campoId = (name: string) => `${prefixo}form-field-${name}`;
 
 const attrsFor = (f: (typeof campos)[number]) => ({
   ...(extras[f.name] || {}),
@@ -49,28 +78,28 @@ const attrsFor = (f: (typeof campos)[number]) => ({
 });
 ---
 
-<div class="contato-form">
+<div class:list={['contato-form', variante && 'contato-form--grid']}>
   <form
-    class="form-contato"
-    id="form-contato"
+    class:list={['form-contato', variante]}
+    id={id}
     method="post"
     action="#"
     novalidate
-    data-form-id={lead.id}
+    data-form-id={formId}
     data-project={config.project_slug}
     data-submit-url={lead.webhooks[0]}
-    data-grid-id="form-contato"
-    data-success-id="form-sucesso"
+    data-grid-id={id}
+    data-success-id={sucessoId}
     data-redirect={lead.redirect_on_success || undefined}
   >
     {campos.map((f) => (
       <div class={['campo', layout[f.name] ?? 'campo-inteiro'].filter(Boolean).join(' ')}>
-        <label for={`form-field-${f.name}`}>
+        <label for={campoId(f.name)}>
           {f.label}
           {f.hint && <Fragment> <span class="opcional">({f.hint})</span></Fragment>}
         </label>
         {f.type === 'select' ? (
-          <select id={`form-field-${f.name}`} name={f.name} required={f.required}>
+          <select id={campoId(f.name)} name={f.name} required={f.required}>
             {(f.options || []).map((o) => (
               <option value={o.value} disabled={o.disabled} selected={f.name === 'tipo_evento' && tipoPadrao ? o.value === tipoPadrao : o.selected}>
                 {o.label}
@@ -78,11 +107,11 @@ const attrsFor = (f: (typeof campos)[number]) => ({
             ))}
           </select>
         ) : f.type === 'textarea' ? (
-          <textarea id={`form-field-${f.name}`} name={f.name} rows="3" placeholder={placeholders[f.name] ?? f.placeholder} required={f.required} />
+          <textarea id={campoId(f.name)} name={f.name} rows="3" placeholder={placeholders[f.name] ?? f.placeholder} required={f.required} />
         ) : (
           <input
             type={f.type}
-            id={`form-field-${f.name}`}
+            id={campoId(f.name)}
             name={f.name}
             placeholder={placeholders[f.name] ?? f.placeholder}
             required={f.required}
@@ -94,21 +123,21 @@ const attrsFor = (f: (typeof campos)[number]) => ({
 
     <!-- honeypot anti-bot: pessoas não veem nem preenchem -->
     <div class="hp" aria-hidden="true">
-      <label for="form-field-website">Não preencha este campo</label>
-      <input type="text" id="form-field-website" name="website" tabindex="-1" autocomplete="off" />
+      <label for={campoId('website')}>Não preencha este campo</label>
+      <input type="text" id={campoId('website')} name="website" tabindex="-1" autocomplete="off" />
     </div>
 
-    <p class="form-erro" id="contatoFormMsg" role="alert" style="display:none"></p>
+    <p class="form-erro" id={msgId} role="alert" style="display:none"></p>
 
     <div class="form-acao">
       <button type="submit" class="btn btn-primario form-submit">
-        <span class="btn-text">Enviar solicitação</span>
+        <span class="btn-text">{botao}</span>
         <span class="btn-loading" style="display:none">Enviando…</span>
       </button>
     </div>
   </form>
 
-  <div class="form-sucesso" id="form-sucesso" role="status" aria-live="polite">
+  <div class="form-sucesso" id={sucessoId} role="status" aria-live="polite">
     <span class="sucesso-icone" aria-hidden="true">
       <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
     </span>
@@ -127,6 +156,8 @@ const attrsFor = (f: (typeof campos)[number]) => ({
 
 <style>
   .contato-form { min-width: 0; }
+  /* variante: o <form> e o bloco de sucesso viram itens diretos do grid da seção */
+  .contato-form--grid { display: contents; }
 
   /* rótulos de campos na mesma linha podem quebrar em 2 linhas no celular:
      alinha pela base para os inputs não ficarem desencontrados */

@@ -1,0 +1,350 @@
+---
+// GERADO por tools/build-casamentos.mjs a partir de design/casamentos.html
+import Base from '../layouts/Base.astro';
+import FormContato from '../components/FormContato.astro';
+import config from '../../config.json';
+import '../styles/casamentos.css';
+
+const cdn = `${config.media.cdn_base}/photos`;
+const fotos = `${cdn}/casamentos`;
+const canonical = `https://${config.domain}/casamentos/`;
+---
+
+<Base
+  title="Casamento | Espaço Fairbanks"
+  description="Casamento no Espaço Fairbanks, na Vila Olímpia (SP): cerimônia e festa no mesmo endereço, ambientes personalizados, gastronomia própria e estrutura completa."
+  ogImage={`${fotos}/hero.webp`}
+  canonical={canonical}
+  favicon={`${cdn}/favicon.webp`}
+  appleTouchIcon={`${cdn}/apple-touch-icon.webp`}
+  hideWhatsApp={true}
+>
+  <Fragment slot="head">
+    <meta name="theme-color" content="#140510" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500&family=Noto+Serif:ital,wght@0,300;0,400;1,300;1,600&display=swap" rel="stylesheet" />
+  </Fragment>
+
+
+<!-- ===================== CABEÇALHO ===================== -->
+<header class="topo-site" id="cabecalho">
+  <div class="wrap topo-wrap">
+    <a href="#topo" class="marca">
+      <img src={`${cdn}/logo-fairbanks.svg`} alt="Espaço Fairbanks" width="358" height="84">
+    </a>
+  </div>
+</header>
+
+<main>
+
+<!-- ===================== HERO ===================== -->
+<section id="topo" class="hero" aria-labelledby="hero-titulo">
+  <div class="hero-midia">
+    <img src={`${fotos}/hero.webp`} alt="Salão do Espaço Fairbanks com o corredor da cerimônia e as mesas da festa de casamento" fetchpriority="high">
+  </div>
+  <div class="hero-luz" aria-hidden="true"></div>
+  <div class="hero-veu" aria-hidden="true"></div>
+  <span class="arco-hero-topo" aria-hidden="true"></span>
+  <svg class="arco arco-hero-b" viewBox="0 0 400 400" aria-hidden="true"><path d="M0 1 A399 399 0 0 1 399 400" pathLength="1" vector-effect="non-scaling-stroke"/></svg>
+
+  <div class="wrap hero-conteudo">
+    <div class="hero-texto">
+      <h1 id="hero-titulo">
+        <span class="linha linha-forte"><span>Um espaço<br class="quebra-mobile"> para casamentos</span></span>
+        <span class="linha linha-leve"><span>que traduz<br class="quebra-mobile"> a história de vocês</span></span>
+      </h1>
+      <span class="traco-dourado" aria-hidden="true"></span>
+      <p class="hero-sub">Celebre seu grande dia com elegância,<br class="quebra-desktop"> personalidade e estrutura completa</p>
+      <!-- celular: no lugar do formulário da hero, botão que leva ao formulário do fim da página -->
+      <a href="#contato" class="btn btn-primario hero-cta">Quero conhecer o Fairbanks</a>
+    </div>
+
+    <FormContato
+      id="form-hero"
+      formId="lead-form-hero"
+      prefixo="hero-"
+      variante="form-hero"
+      tipoPadrao="Casamento"
+      omitir={['detalhes_adicionais']}
+      botao="Quero conhecer o Fairbanks"
+    />
+  </div>
+</section>
+
+<!-- ===================== SOBRE ===================== -->
+<section id="sobre" class="secao">
+  <div class="wrap sobre-grid">
+    <div class="sobre-texto">
+      <h2><span class="t-destaque">Há quase 20 anos</span><span class="t-leve">recebendo histórias</span></h2>
+      <p class="texto texto-completo">Desde 2007, o Espaço Fairbanks recebe celebrações<br class="quebra-desktop"> em um dos endereços mais privilegiados<br class="quebra-desktop"> da Vila Olímpia, em São Paulo.</p>
+      <p class="texto texto-completo">Com uma estrutura completa e uma equipe experiente,<br class="quebra-desktop"> reunimos gastronomia, decoração e tecnologia<br class="quebra-desktop"> para realizar casamentos com sofisticação,<br class="quebra-desktop"> cuidado e atenção a cada detalhe.</p>
+      <p class="texto texto-resumo">Desde 2007 na Vila Olímpia,<br> em São Paulo, o Espaço Fairbanks<br> reúne gastronomia, decoração<br> e tecnologia para realizar casamentos<br> com sofisticação e cuidado.</p>
+    </div>
+    <div class="sobre-midia">
+      <div class="sobre-arco">
+        <div class="arco-moldura"><img src={`${fotos}/sobre-01.webp`} alt="Mesa comprida posta sob lustres, com projeção de árvores nas paredes do salão" loading="lazy"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CERIMÔNIA =====================
+     Ao rolar, o arco (altar) se abre até ocupar a tela, como quem caminha até o altar. -->
+<section id="cerimonia" class="cerimonia" data-cerimonia aria-labelledby="cerimonia-titulo">
+  <div class="cer-palco">
+    <div class="wrap cer-cabecalho">
+      <h2 id="cerimonia-titulo"><span class="t-leve">O cenário ideal para dizer</span><span class="t-destaque">o tão esperado&nbsp;“sim”</span></h2>
+      <p class="texto">Celebre a cerimônia em um ambiente<br class="quebra-desktop quebra-mobile"> preparado para esse momento especial.</p>
+    </div>
+    <div class="cer-arco">
+      <img class="ativa" src={`${fotos}/cerimonia-01.webp`} alt="Cadeiras brancas dos dois lados do corredor da cerimônia, com arranjos de flores brancas" loading="lazy">
+      <img src={`${fotos}/cerimonia-02.webp`} alt="Corredor da cerimônia com tapete branco entre árvores e lounges" loading="lazy">
+      <img src={`${fotos}/cerimonia-03.webp`} alt="Tapete branco da cerimônia com arranjos de flores brancas ao longo do corredor" loading="lazy">
+      <img src={`${fotos}/cerimonia-04.webp`} alt="Corredor da cerimônia iluminado entre as mesas dos convidados" loading="lazy">
+      <img src={`${fotos}/cerimonia-05.webp`} alt="Cadeiras de madeira e plantas ao longo do corredor da cerimônia" loading="lazy">
+      <img src={`${fotos}/cerimonia-06.webp`} alt="Cerimônia à noite com corredor iluminado e salão decorado ao fundo" loading="lazy">
+    </div>
+    <span class="cer-contorno" aria-hidden="true"></span>
+  </div>
+  <!-- celular: galeria de deslizar com as fotos inteiras (no lugar do arco) -->
+  <div class="cer-galeria" data-cer-galeria>
+    <div class="cer-trilho" role="region" aria-label="Fotos da cerimônia">
+      <button type="button" class="cer-item" data-grupo="cerimonia" aria-label="Ampliar foto 1 da cerimônia"><img src={`${fotos}/cerimonia-01.webp`} alt="Cadeiras brancas dos dois lados do corredor da cerimônia, com arranjos de flores brancas" loading="lazy"></button>
+      <button type="button" class="cer-item" data-grupo="cerimonia" aria-label="Ampliar foto 2 da cerimônia"><img src={`${fotos}/cerimonia-02.webp`} alt="Corredor da cerimônia com tapete branco entre árvores e lounges" loading="lazy"></button>
+      <button type="button" class="cer-item" data-grupo="cerimonia" aria-label="Ampliar foto 3 da cerimônia"><img src={`${fotos}/cerimonia-03.webp`} alt="Tapete branco da cerimônia com arranjos de flores brancas ao longo do corredor" loading="lazy"></button>
+      <button type="button" class="cer-item" data-grupo="cerimonia" aria-label="Ampliar foto 4 da cerimônia"><img src={`${fotos}/cerimonia-04.webp`} alt="Corredor da cerimônia iluminado entre as mesas dos convidados" loading="lazy"></button>
+      <button type="button" class="cer-item" data-grupo="cerimonia" aria-label="Ampliar foto 5 da cerimônia"><img src={`${fotos}/cerimonia-05.webp`} alt="Cadeiras de madeira e plantas ao longo do corredor da cerimônia" loading="lazy"></button>
+      <button type="button" class="cer-item" data-grupo="cerimonia" aria-label="Ampliar foto 6 da cerimônia"><img src={`${fotos}/cerimonia-06.webp`} alt="Cerimônia à noite com corredor iluminado e salão decorado ao fundo" loading="lazy"></button>
+    </div>
+    <div class="cer-contador">
+      <button type="button" class="cer-seta" data-dir="-1" aria-label="Foto anterior" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4l-6 6 6 6"/></svg></button>
+      <span class="cer-atual" aria-hidden="true">01</span><span class="cer-linha" aria-hidden="true"><i></i></span><span aria-hidden="true">06</span>
+      <button type="button" class="cer-seta" data-dir="1" aria-label="Próxima foto"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4l6 6-6 6"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== AMBIENTES | PERSONALIZAÇÃO ===================== -->
+<section id="ambientes" class="secao">
+  <div class="wrap">
+    <div class="bento">
+      <div class="bento-texto">
+        <h2><span class="t-leve">Toda a comemoração</span><span class="t-destaque">no mesmo lugar</span></h2>
+        <p class="texto">Personalize os ambientes<br class="quebra-desktop quebra-mobile"> e aproveite cada etapa<br class="quebra-desktop"> do&nbsp;casamento<br class="quebra-mobile"> em&nbsp;um&nbsp;único&nbsp;endereço.</p>
+      </div>
+      <button type="button" class="foto b-grande" data-grupo="ambientes"><img src={`${fotos}/ambientes-03.webp`} alt="Salão com mesas redondas e projeção de esculturas nas paredes" loading="lazy"></button>
+      <button type="button" class="foto b-alta" data-grupo="ambientes"><img src={`${fotos}/ambientes-01.webp`} alt="Mesa do bolo com arranjos de flores brancas e letreiro LOVE" loading="lazy"></button>
+      <button type="button" class="foto b-1" data-grupo="ambientes"><img src={`${fotos}/ambientes-02.webp`} alt="Mesa de doces com bolo branco diante de um painel de flores vermelhas" loading="lazy"></button>
+      <button type="button" class="foto b-2" data-grupo="ambientes"><img src={`${fotos}/ambientes-04.webp`} alt="Mesa posta com velas e arranjo de flores em salão com iluminação azul" loading="lazy"></button>
+      <button type="button" class="foto b-3" data-grupo="ambientes"><img src={`${fotos}/ambientes-05.webp`} alt="Salão com lounge branco, árvores e mesas para os convidados" loading="lazy"></button>
+      <button type="button" class="foto b-4" data-grupo="ambientes"><img src={`${fotos}/ambientes-06.webp`} alt="Salão com mesas compridas e mesas redondas montadas para a festa" loading="lazy"></button>
+    </div>
+    <div class="amb-mobile" data-amb-mobile>
+      <button type="button" class="amb-tela" aria-label="Ampliar foto">
+        <img class="ativa" src={`${fotos}/ambientes-03.webp`} alt="Salão com mesas redondas e projeção de esculturas nas paredes" loading="lazy">
+        <img src={`${fotos}/ambientes-01.webp`} alt="Mesa do bolo com arranjos de flores brancas e letreiro LOVE" loading="lazy">
+        <img src={`${fotos}/ambientes-02.webp`} alt="Mesa de doces com bolo branco diante de um painel de flores vermelhas" loading="lazy">
+        <img src={`${fotos}/ambientes-04.webp`} alt="Mesa posta com velas e arranjo de flores em salão com iluminação azul" loading="lazy">
+        <img src={`${fotos}/ambientes-05.webp`} alt="Salão com lounge branco, árvores e mesas para os convidados" loading="lazy">
+        <img src={`${fotos}/ambientes-06.webp`} alt="Salão com mesas compridas e mesas redondas montadas para a festa" loading="lazy">
+      </button>
+      <div class="amb-mini">
+        <button type="button" class="ativa" aria-label="Foto 1"><img src={`${fotos}/ambientes-03.webp`} alt="" loading="lazy"></button>
+        <button type="button" aria-label="Foto 2"><img src={`${fotos}/ambientes-01.webp`} alt="" loading="lazy"></button>
+        <button type="button" aria-label="Foto 3"><img src={`${fotos}/ambientes-02.webp`} alt="" loading="lazy"></button>
+        <button type="button" aria-label="Foto 4"><img src={`${fotos}/ambientes-04.webp`} alt="" loading="lazy"></button>
+        <button type="button" aria-label="Foto 5"><img src={`${fotos}/ambientes-05.webp`} alt="" loading="lazy"></button>
+        <button type="button" aria-label="Foto 6"><img src={`${fotos}/ambientes-06.webp`} alt="" loading="lazy"></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PARALLAX 1 ===================== -->
+<section id="paralax-1" class="janela-fixa" aria-label="Salão do Espaço Fairbanks montado para o casamento">
+  <img src={`${fotos}/parallax-01.webp`} alt="Salão com lounge branco, árvores e mesas postas para a festa" loading="lazy" data-janela>
+</section>
+
+<!-- ===================== INFRAESTRUTURA | TECNOLOGIA ===================== -->
+<section id="infraestrutura" class="secao">
+  <div class="wrap">
+    <div class="cabecalho-dividido">
+      <h2><span class="t-destaque">Estrutura completa</span><span class="t-leve">para celebrar</span></h2>
+      <p class="texto">Tecnologia e recursos para valorizar<br class="quebra-desktop quebra-mobile"> cada momento da festa.</p>
+    </div>
+    <div class="estrutura-grid" data-estrutura>
+      <div class="estrutura-lista">
+        <button type="button" class="estrutura-item ativo" aria-pressed="true">Vídeo mapping</button>
+        <button type="button" class="estrutura-item" aria-pressed="false">Pista de dança</button>
+        <button type="button" class="estrutura-item" aria-pressed="false">Som e iluminação</button>
+      </div>
+      <div class="estrutura-tela">
+        <img class="ativa" src={`${fotos}/infra-video-mapping.webp`} alt="Projeção de flores nas paredes do salão com mesas postas para o jantar" loading="lazy">
+        <img src={`${fotos}/infra-pista-de-danca.webp`} alt="Pista de dança de LED com escada iluminada ao fundo" loading="lazy">
+        <img src={`${fotos}/infra-som-e-iluminacao.webp`} alt="Mesa de som com iluminação de festa ao fundo" loading="lazy">
+      </div>
+    </div>
+    <!-- versão do celular: acordeão -->
+    <div class="estrutura-acordeao" data-acordeao>
+      <div class="ac-item aberto">
+        <button type="button" class="ac-botao" aria-expanded="true" aria-controls="ac-2">Vídeo mapping</button>
+        <div class="ac-corpo" id="ac-2"><div><img src={`${fotos}/infra-video-mapping.webp`} alt="Projeção de flores nas paredes do salão com mesas postas para o jantar" loading="lazy"></div></div>
+      </div>
+      <div class="ac-item">
+        <button type="button" class="ac-botao" aria-expanded="false" aria-controls="ac-3">Pista de dança</button>
+        <div class="ac-corpo" id="ac-3"><div><img src={`${fotos}/infra-pista-de-danca.webp`} alt="Pista de dança de LED com escada iluminada ao fundo" loading="lazy"></div></div>
+      </div>
+      <div class="ac-item">
+        <button type="button" class="ac-botao" aria-expanded="false" aria-controls="ac-4">Som e iluminação</button>
+        <div class="ac-corpo" id="ac-4"><div><img src={`${fotos}/infra-som-e-iluminacao.webp`} alt="Mesa de som com iluminação de festa ao fundo" loading="lazy"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== GASTRONOMIA ===================== -->
+<section id="gastronomia" class="secao" data-pilha>
+  <div class="wrap gastro-grid">
+    <div class="gastro-texto">
+      <h2><span class="t-leve">Gastronomia que faz</span><span class="t-destaque">parte da experiência</span></h2>
+      <p class="texto">Cozinha e buffet próprios<br class="quebra-mobile"> para receber<br class="quebra-desktop"> seus convidados<br class="quebra-mobile"> com qualidade e sabor.</p>
+      <div class="gastro-ctrl">
+        <button type="button" class="seta" data-ant aria-label="Foto anterior"><svg viewBox="0 0 20 20"><path d="M12.5 4l-6 6 6 6"/></svg></button>
+        <span class="gastro-cont" aria-live="polite">01 / 06</span>
+        <button type="button" class="seta" data-prox aria-label="Próxima foto"><svg viewBox="0 0 20 20"><path d="M7.5 4l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+    <div class="gastro-pilha">
+      <figure class="gastro-carta"><img src={`${fotos}/gastronomia-04.webp`} alt="Medalhão com batatas assadas e legumes crocantes" loading="lazy"></figure>
+      <figure class="gastro-carta"><img src={`${fotos}/gastronomia-01.webp`} alt="Entradas servidas em pratinhos verdes" loading="lazy"></figure>
+      <figure class="gastro-carta"><img src={`${fotos}/gastronomia-02.webp`} alt="Carne com risoto e crocante ao molho" loading="lazy"></figure>
+      <figure class="gastro-carta"><img src={`${fotos}/gastronomia-05.webp`} alt="Porções servidas em panelinhas com alecrim" loading="lazy"></figure>
+      <figure class="gastro-carta"><img src={`${fotos}/gastronomia-03.webp`} alt="Caldos servidos em cumbucas com queijo ralado" loading="lazy"></figure>
+      <figure class="gastro-carta"><img src={`${fotos}/gastronomia-06.webp`} alt="Atum selado sobre purê" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PARALLAX 2 + FEEDBACK ===================== -->
+<div class="foto-continua" data-foto-continua>
+<div class="foto-continua-fundo" aria-hidden="true">
+  <img class="nitida" src={`${fotos}/parallax-02.webp`} alt="" loading="lazy">
+  <img class="desfocada" src={`${fotos}/parallax-02.webp`} alt="" loading="lazy">
+  <div class="foto-continua-veu"></div>
+</div>
+
+<section id="paralax-2" class="janela-vazia" role="img" aria-label="Corredor da cerimônia com tapete branco entre as mesas dos convidados"></section>
+
+<section id="depoimentos">
+  <div class="wrap depo-wrap">
+    <h2 class="visualmente-oculto">Depoimentos</h2>
+    <span class="aspas" aria-hidden="true">“</span>
+    <div class="depo-palco">
+      <figure class="depo ativo" id="depo-1" role="tabpanel" aria-labelledby="tab-depo-1">
+        <blockquote><p><span class="frase">Fizemos nosso casamento<br class="quebra-mobile"> e foi simplesmente incrível.</span> <span class="frase">Desde o começo fomos<br class="quebra-mobile"> muito bem recebidos pelo&nbsp;Felipe.</span> <span class="frase">O espaço estava impecável,<br class="quebra-mobile"> a decoração linda,<br class="quebra-desktop quebra-mobile"> o bar foi super&nbsp;elogiado<br class="quebra-mobile"> e a comida estava perfeita. Obrigada!</span></p></blockquote>
+        <figcaption>Karine Azevedo</figcaption>
+      </figure>
+      <figure class="depo" id="depo-2" role="tabpanel" aria-labelledby="tab-depo-2">
+        <blockquote><p><span class="frase">Festa incrível, realizada<br class="quebra-mobile"> com muito sucesso e&nbsp;tranquilidade.</span> <span class="frase">Atendimento impecável<br class="quebra-mobile"> desde a primeira reunião<br class="quebra-desktop"><br class="quebra-mobile"> de apresentação até às&nbsp;demais,<br class="quebra-mobile"> seja na escolha do menu,<br class="quebra-desktop"><br class="quebra-mobile"> decoração, luz, som e&nbsp;planejamento.</span> <span class="frase">Super recomendo o espaço<br class="quebra-mobile"> e toda a&nbsp;equipe.</span></p></blockquote>
+        <figcaption>Gizele Tartuce</figcaption>
+      </figure>
+      <figure class="depo" id="depo-3" role="tabpanel" aria-labelledby="tab-depo-3">
+        <blockquote><p><span class="frase">Decoração linda e versátil,<br class="quebra-mobile"> que permite adaptar o espaço<br class="quebra-desktop quebra-mobile"> ao estilo da festa!</span> <span class="frase">Atendimento e assessoria excelentes<br class="quebra-mobile"> durante todo o evento,<br class="quebra-desktop quebra-mobile"> além de comidas e drinks<br class="quebra-mobile"> de alta&nbsp;qualidade.</span> <span class="frase">Ótima localização!<br class="quebra-mobile"> Para nós, foi tudo perfeito.<br class="quebra-mobile"> Tudo impecável!</span></p></blockquote>
+        <figcaption>Denise Vieira</figcaption>
+      </figure>
+    </div>
+    <div class="depo-nav" role="tablist" aria-label="Escolha um depoimento">
+      <button type="button" role="tab" id="tab-depo-1" aria-controls="depo-1" aria-selected="true">Karine</button>
+      <button type="button" role="tab" id="tab-depo-2" aria-controls="depo-2" aria-selected="false" tabindex="-1">Gizele</button>
+      <button type="button" role="tab" id="tab-depo-3" aria-controls="depo-3" aria-selected="false" tabindex="-1">Denise</button>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ===================== GALERIA ===================== -->
+<section id="galeria" class="galeria" aria-labelledby="galeria-titulo">
+  <div class="galeria-pin">
+    <div class="galeria-fixo">
+      <div class="wrap galeria-cabecalho">
+        <div class="cabecalho-dividido">
+          <h2 id="galeria-titulo"><span class="t-leve">Inspire-se para</span><span class="t-destaque">o seu grande dia</span></h2>
+          <p class="texto">Explore casamentos<br class="quebra-mobile"> realizados no Fairbanks<br class="quebra-desktop quebra-mobile"> e conheça as possibilidades.</p>
+        </div>
+      </div>
+      <div class="galeria-trilho" data-galeria>
+        <button type="button" class="galeria-item" data-grupo="galeria" style="--ar:1800/1350"><img src={`${fotos}/galeria-01.webp`} alt="Salão com corredor de tapete branco e pista de LED" loading="lazy"></button>
+        <button type="button" class="galeria-item" data-grupo="galeria" style="--ar:1800/1200"><img src={`${fotos}/galeria-02.webp`} alt="Salão com mesas redondas, árvores e iluminação colorida" loading="lazy"></button>
+        <button type="button" class="galeria-item" data-grupo="galeria" style="--ar:1800/1211"><img src={`${fotos}/galeria-03.webp`} alt="Corredor branco da cerimônia entre árvores e lounges" loading="lazy"></button>
+        <button type="button" class="galeria-item" data-grupo="galeria" style="--ar:1800/923"><img src={`${fotos}/galeria-04.webp`} alt="Mesas compridas com toalhas brancas e luzes projetadas nas paredes" loading="lazy"></button>
+        <button type="button" class="galeria-item" data-grupo="galeria" style="--ar:1800/1200"><img src={`${fotos}/galeria-05.webp`} alt="Salão com lounges brancos e mesas redondas" loading="lazy"></button>
+        <button type="button" class="galeria-item" data-grupo="galeria" style="--ar:1800/1350"><img src={`${fotos}/galeria-06.webp`} alt="Salão com luzes projetadas, mesas e pista de LED" loading="lazy"></button>
+        <button type="button" class="galeria-item" data-grupo="galeria" style="--ar:1800/1013"><img src={`${fotos}/galeria-07.webp`} alt="Salão com projeção de árvores e pista de LED iluminada" loading="lazy"></button>
+        <button type="button" class="galeria-item" data-grupo="galeria" style="--ar:1800/1199"><img src={`${fotos}/galeria-08.webp`} alt="Lounge iluminado em roxo com mesas ao fundo" loading="lazy"></button>
+        <button type="button" class="galeria-item" data-grupo="galeria" style="--ar:1800/1200"><img src={`${fotos}/galeria-09.webp`} alt="Lounge com sofás e lanternas sob luz suave" loading="lazy"></button>
+        <button type="button" class="galeria-item" data-grupo="galeria" style="--ar:1800/1202"><img src={`${fotos}/galeria-10.webp`} alt="Bolo de casamento branco cercado de flores" loading="lazy"></button>
+      </div>
+      <!-- celular: fotos no formato stories (passam sozinhas; toque à direita avança, à esquerda volta, segurar pausa) -->
+      <div class="galeria-story" data-story role="region" aria-label="Fotos de casamentos realizados">
+        <div class="story-barras" aria-hidden="true"><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span></div>
+        <img class="story-foto ativa" src={`${fotos}/galeria-01.webp`} alt="Salão com corredor de tapete branco e pista de LED" style="object-position:50% 50%" loading="lazy">
+        <img class="story-foto" src={`${fotos}/galeria-02.webp`} alt="Salão com mesas redondas, árvores e iluminação colorida" style="object-position:50% 50%" loading="lazy">
+        <img class="story-foto" src={`${fotos}/galeria-03.webp`} alt="Corredor branco da cerimônia entre árvores e lounges" style="object-position:50% 50%" loading="lazy">
+        <img class="story-foto" src={`${fotos}/galeria-04.webp`} alt="Mesas compridas com toalhas brancas e luzes projetadas nas paredes" style="object-position:50% 50%" loading="lazy">
+        <img class="story-foto" src={`${fotos}/galeria-05.webp`} alt="Salão com lounges brancos e mesas redondas" style="object-position:50% 50%" loading="lazy">
+        <img class="story-foto" src={`${fotos}/galeria-06.webp`} alt="Salão com luzes projetadas, mesas e pista de LED" style="object-position:50% 50%" loading="lazy">
+        <img class="story-foto" src={`${fotos}/galeria-07.webp`} alt="Salão com projeção de árvores e pista de LED iluminada" style="object-position:50% 50%" loading="lazy">
+        <img class="story-foto" src={`${fotos}/galeria-08.webp`} alt="Lounge iluminado em roxo com mesas ao fundo" style="object-position:50% 50%" loading="lazy">
+        <img class="story-foto" src={`${fotos}/galeria-09.webp`} alt="Lounge com sofás e lanternas sob luz suave" style="object-position:50% 50%" loading="lazy">
+        <img class="story-foto" src={`${fotos}/galeria-10.webp`} alt="Bolo de casamento branco cercado de flores" style="object-position:50% 50%" loading="lazy">
+        <button type="button" class="story-zona story-ant" aria-label="Foto anterior"></button>
+        <button type="button" class="story-zona story-prox" aria-label="Próxima foto"></button>
+      </div>
+      <div class="wrap">
+        <div class="galeria-progresso" aria-hidden="true"><span></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FORMULÁRIO ===================== -->
+<section id="contato" class="secao">
+  <div class="contato-fundo" aria-hidden="true"><img src={`${fotos}/formulario.webp`} alt="" loading="lazy"></div>
+  <svg class="arco arco-contato" viewBox="0 0 400 400" aria-hidden="true"><path d="M1 0 A399 399 0 0 0 400 399" pathLength="1" vector-effect="non-scaling-stroke"/></svg>
+  <div class="wrap contato-grid">
+    <div class="contato-intro">
+      <h2><span class="t-destaque">Seu casamento</span><span class="t-leve">merece o Fairbanks</span></h2>
+      <p class="texto">Conte um pouco sobre os seus planos.<br class="quebra-desktop quebra-mobile"> Nossa equipe entrará em&nbsp;contato!</p>
+    </div>
+
+    <FormContato tipoPadrao="Casamento" placeholderDetalhes="Conte o que vocês imaginam para o casamento" />
+  </div>
+</section>
+
+</main>
+
+<!-- ===================== RODAPÉ ===================== -->
+<footer class="rodape">
+  <div class="wrap rodape-wrap">
+    <img src={`${cdn}/logo-fairbanks.svg`} alt="Espaço Fairbanks" width="358" height="84">
+    <p class="rodape-direitos">Copyright © 2026 Fairbanks - Todos os direitos reservados</p>
+    <p class="rodape-credito">Desenvolvido por <a class="rodape-dmove" href="https://dmove.com.br" target="_blank" rel="noopener"><img src={`${cdn}/logo-dmove.webp`} alt="Dmove" width="600" height="134" loading="lazy"></a></p>
+  </div>
+</footer>
+
+<!-- lightbox da galeria -->
+<dialog class="lightbox" id="lightbox" aria-label="Galeria de fotos">
+  <div class="lightbox-corpo">
+    <img src="" alt="">
+    <button type="button" class="lb-btn lb-fechar" aria-label="Fechar galeria"><svg viewBox="0 0 20 20"><path d="M4 4l12 12M16 4L4 16"/></svg></button>
+    <button type="button" class="lb-btn lb-ant" aria-label="Foto anterior"><svg viewBox="0 0 20 20"><path d="M12.5 4l-6 6 6 6"/></svg></button>
+    <button type="button" class="lb-btn lb-prox" aria-label="Próxima foto"><svg viewBox="0 0 20 20"><path d="M7.5 4l6 6-6 6"/></svg></button>
+    <p class="lb-contador" aria-live="polite"></p>
+  </div>
+</dialog>
+
+  <script>
+    import '../scripts/casamentos.js';
+  </script>
+</Base>
