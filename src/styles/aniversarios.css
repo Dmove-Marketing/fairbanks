@@ -1,0 +1,58 @@
+/* =========================================================
+   LP Aniversários — Espaço Fairbanks (/aniversarios)
+   Reaproveita o visual de debutantes.css; aqui só o que é próprio:
+   a seção "Tipos de festa" (4 cartões: 30, 40, 50 e 60+ anos).
+   ========================================================= */
+
+#tipos{background:linear-gradient(180deg, var(--cor-noite) 0%, var(--cor-vinho) 38%)}
+.tipos-cab{max-width:30ch;margin-bottom:clamp(40px, 5vw, 72px)}
+.tipos-grade{
+  list-style:none;margin:0;padding:0;
+  display:grid;grid-template-columns:repeat(4, minmax(0,1fr));gap:clamp(12px, 1.4vw, 20px);
+}
+.tipo-card{
+  position:relative;overflow:hidden;border-radius:6px;background:var(--cor-vinho);
+  aspect-ratio:3/4.3;isolation:isolate;
+}
+.tipo-card img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  filter:brightness(.9);transition:transform 1.2s var(--curva), filter .6s;
+}
+.tipo-card::after{
+  content:"";position:absolute;inset:0;z-index:1;
+  background:linear-gradient(180deg, rgba(20,5,16,0) 38%, rgba(20,5,16,.62) 66%, rgba(20,5,16,.94) 100%);
+}
+.tipo-card:hover img{transform:scale(1.05);filter:none}
+.tipo-corpo{
+  position:absolute;left:0;right:0;bottom:0;z-index:2;
+  padding:clamp(20px, 2vw, 30px);
+}
+.tipo-corpo h3{
+  font-family:var(--fonte-titulo);font-style:italic;font-weight:600;
+  font-size:clamp(26px, 2.4vw, 36px);line-height:1.1;margin:0 0 12px;color:var(--cor-perola);
+}
+.tipo-corpo h3::before{
+  content:"";display:block;width:36px;height:1.5px;background:var(--cor-dourado);margin-bottom:16px;
+}
+.tipo-corpo p{font-size:15px;line-height:1.5;color:var(--cor-perola-suave);max-width:30ch}
+
+/* tablet: 2 x 2 */
+@media (max-width:900px){
+  .tipos-grade{grid-template-columns:repeat(2, minmax(0,1fr))}
+  .tipo-card{aspect-ratio:4/5}
+}
+
+/* celular: cartões deslizando na horizontal */
+@media (max-width:560px){
+  .tipos-grade{
+    display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;
+    margin:0 calc(var(--margem) * -1);padding:0 var(--margem);
+    scroll-padding:0 var(--margem);scrollbar-width:none;overscroll-behavior-x:contain;
+  }
+  .tipos-grade::-webkit-scrollbar{display:none}
+  .tipo-card{flex:0 0 78%;scroll-snap-align:start;aspect-ratio:4/5.4}
+}
+
+@media (prefers-reduced-motion: reduce){
+  .tipo-card img{transition:none}
+}
