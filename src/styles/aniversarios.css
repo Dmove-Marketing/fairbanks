@@ -5,14 +5,20 @@
    ========================================================= */
 
 #tipos{background:linear-gradient(180deg, var(--cor-noite) 0%, var(--cor-vinho) 38%)}
-.tipos-cab{max-width:30ch;margin-bottom:clamp(40px, 5vw, 72px)}
+.tipos-cab{margin-bottom:clamp(40px, 5vw, 72px)}
 .tipos-grade{
   list-style:none;margin:0;padding:0;
-  display:grid;grid-template-columns:repeat(4, minmax(0,1fr));gap:clamp(12px, 1.4vw, 20px);
+  display:grid;grid-template-columns:repeat(2, minmax(0,1fr));gap:clamp(12px, 1.4vw, 20px);
+}
+/* desktop: título à esquerda, cartões 2 x 2 à direita (mesmo padrão de Sobre e Gastronomia) */
+@media (min-width:901px){
+  #tipos .wrap{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:clamp(40px, 6vw, 96px);align-items:center}
+  .tipos-cab{margin:0}
+  .tipos-cab h2{font-size:clamp(32px, 3.4vw, 52px)}
 }
 .tipo-card{
   position:relative;overflow:hidden;border-radius:6px;background:var(--cor-vinho);
-  aspect-ratio:3/4.3;isolation:isolate;
+  aspect-ratio:4/3;isolation:isolate;
 }
 .tipo-card img{
   position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
@@ -36,9 +42,8 @@
 }
 .tipo-corpo p{font-size:15px;line-height:1.5;color:var(--cor-perola-suave);max-width:30ch}
 
-/* tablet: 2 x 2 */
+/* tablet: cartões 2 x 2 abaixo do título */
 @media (max-width:900px){
-  .tipos-grade{grid-template-columns:repeat(2, minmax(0,1fr))}
   .tipo-card{aspect-ratio:4/5}
 }
 
