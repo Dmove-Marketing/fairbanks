@@ -45,15 +45,10 @@
   .tipo-card{aspect-ratio:4/5}
 }
 
-/* celular: cartões deslizando na horizontal */
+/* celular: cartões empilhados na vertical */
 @media (max-width:560px){
-  .tipos-grade{
-    display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;
-    margin:0 calc(var(--margem) * -1);padding:0 var(--margem);
-    scroll-padding:0 var(--margem);scrollbar-width:none;overscroll-behavior-x:contain;
-  }
-  .tipos-grade::-webkit-scrollbar{display:none}
-  .tipo-card{flex:0 0 78%;scroll-snap-align:start;aspect-ratio:4/5.4}
+  .tipos-grade{grid-template-columns:1fr;gap:14px}
+  .tipo-card{aspect-ratio:4/4.6}
 }
 
 @media (prefers-reduced-motion: reduce){
