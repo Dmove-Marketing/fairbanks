@@ -1,0 +1,42 @@
+/* =========================================================
+   LP Eventos corporativos — Espaço Fairbanks (/eventos-corporativos)
+   Vem depois de debutantes.css e aniversarios.css (cartões "tipos").
+   Aqui só o que é próprio: 5 cartões sem descrição e o FAQ.
+   ========================================================= */
+
+/* ---------- tipos de eventos: 5 cartões ---------- */
+.tipos-corporativos .tipos-cab .texto{margin:20px auto 0;max-width:none}
+.tipos-corporativos .tipos-grade{--vao:clamp(12px, 1.2vw, 18px);display:flex;flex-wrap:wrap;justify-content:center;gap:var(--vao)}
+.tipos-corporativos .tipo-card{flex:0 0 calc((100% - var(--vao) * 4) / 5);aspect-ratio:3/4.6}
+.tipos-corporativos .tipo-corpo{padding:clamp(16px, 1.4vw, 24px)}
+.tipos-corporativos .tipo-corpo h3{font-size:clamp(20px, 1.6vw, 26px);line-height:1.2;margin:0;text-wrap:balance}
+
+@media (max-width:1199px){
+  .tipos-corporativos .tipo-card{flex-basis:calc((100% - var(--vao) * 2) / 3);aspect-ratio:3/4}
+  .tipos-corporativos .tipo-corpo h3{font-size:24px}
+}
+/* tablet: 2 por linha, o quinto ocupa a linha inteira */
+@media (max-width:900px){
+  .tipos-corporativos .tipo-card{flex-basis:calc((100% - var(--vao)) / 2);aspect-ratio:4/5}
+  .tipos-corporativos .tipo-card:last-child{flex-basis:100%;aspect-ratio:16/10}
+}
+/* celular: empilhados na vertical */
+@media (max-width:560px){
+  .tipos-corporativos .tipos-grade{--vao:14px}
+  .tipos-corporativos .tipo-card,
+  .tipos-corporativos .tipo-card:last-child{flex-basis:100%;aspect-ratio:4/3.6}
+}
+
+/* ---------- perguntas frequentes ---------- */
+.faq-wrap h2{text-align:center;margin-bottom:clamp(32px, 4vw, 56px)}
+.faq-lista{max-width:860px;margin:0 auto;border-top:1px solid rgba(216,169,109,.25)}
+.faq-item{border-bottom:1px solid rgba(216,169,109,.25)}
+.faq-item summary{
+  list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:20px;
+  padding:22px 0;font-family:var(--fonte-titulo);font-weight:300;font-size:clamp(17px, 1.5vw, 21px);line-height:1.35;color:var(--cor-perola);
+}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:"+";flex:none;font-family:Inter, sans-serif;font-weight:200;font-size:28px;line-height:1;color:var(--cor-dourado);transition:transform .3s var(--curva)}
+.faq-item[open] summary::after{transform:rotate(45deg)}
+.faq-item summary:focus-visible{outline:2px solid var(--cor-dourado);outline-offset:2px}
+.faq-item p{margin:0;padding:0 48px 24px 0;font-size:15px;line-height:1.6;color:var(--cor-perola-suave)}

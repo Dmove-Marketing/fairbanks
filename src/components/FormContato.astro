@@ -52,6 +52,10 @@ interface Props {
   omitir?: string[];
   botao?: string;
   placeholderDetalhes?: string;
+  /** funil da página; sem a prop vale o preset do config.json (ex.: LP corporativa usa "corporativo") */
+  preset?: 'social' | 'corporativo';
+  /** texto do bloco exibido depois do envio */
+  textoSucesso?: string;
 }
 const {
   tipoPadrao,
@@ -62,9 +66,11 @@ const {
   omitir = [],
   botao = 'Enviar solicitação',
   placeholderDetalhes,
+  preset: presetNome = lead.preset,
+  textoSucesso = 'Recebemos os seus dados. Nossa equipe entrará em contato em breve para conversar sobre a sua festa.',
 } = Astro.props;
 
-const preset = getPreset(lead.preset, [...(overrides.omit_fields ?? []), ...omitir], overrides.tipo_evento_options);
+const preset = getPreset(presetNome,[...(overrides.omit_fields ?? []), ...omitir], overrides.tipo_evento_options);
 const campos = [...preset].sort((a, b) => pos(a.name) - pos(b.name));
 if (placeholderDetalhes) placeholders.detalhes_adicionais = placeholderDetalhes;
 
@@ -142,7 +148,7 @@ const attrsFor = (f: (typeof campos)[number]) => ({
       <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
     </span>
     <h3>Solicitação enviada!</h3>
-    <p>Recebemos os seus dados. Nossa equipe entrará em contato em breve para conversar sobre a sua festa.</p>
+    <p>{textoSucesso}</p>
   </div>
 </div>
 

@@ -1,0 +1,334 @@
+---
+// LP /eventos-corporativos — duplicada de /aniversarios (mesmo CSS e JS), com o texto de
+// "12.26 - Copy LP Fairbanks | Corporativo". Fotos em photos/eventos-corporativos/ no CDN.
+// Formulário no preset "corporativo" (empresa como 1º campo).
+import Base from '../layouts/Base.astro';
+import FormContato from '../components/FormContato.astro';
+import config from '../../config.json';
+import '../styles/debutantes.css';
+import '../styles/aniversarios.css';
+import '../styles/corporativo.css';
+
+const cdn = `${config.media.cdn_base}/photos`;
+const fotos = `${cdn}/eventos-corporativos`;
+const canonical = `https://${config.domain}/eventos-corporativos/`;
+
+const tipos = [
+  { img: 'tipo-convencoes', titulo: 'Convenções e encontros empresariais', alt: 'Mesas corridas e telão de boas-vindas montados para uma convenção', pos: '50% 50%' },
+  { img: 'tipo-treinamentos', titulo: 'Treinamentos e workshops', alt: 'Palco e fileiras de cadeiras diante dos telões em um treinamento', pos: '50% 50%' },
+  { img: 'tipo-palestras', titulo: 'Palestras e apresentações', alt: 'Palestrante no palco diante de uma plateia cheia', pos: '50% 50%' },
+  { img: 'tipo-lancamentos', titulo: 'Lançamentos e eventos de marca', alt: 'Apresentação de lançamento com a marca no telão e plateia sentada', pos: '50% 50%' },
+  { img: 'tipo-confraternizacoes', titulo: 'Confraternizações e premiações', alt: 'Festa de fim de ano de uma empresa, com a equipe reunida', pos: '50% 50%' },
+];
+
+const infra = [
+  { nome: 'Ambientes personalizáveis', img: 'infra-ambientes', alt: 'Lounge branco e pista de LED no salão ambientado' },
+  { nome: 'Som e iluminação', img: 'infra-som-e-iluminacao', alt: 'Mesa de som com iluminação ao fundo' },
+  { nome: 'Vídeo mapping', img: 'infra-video-mapping', alt: 'Mesas postas com projeção colorida na parede do salão' },
+  { nome: 'Bar de drinks', img: 'infra-bar', alt: 'Drink servido em taça no bar' },
+];
+
+const gastronomia = [
+  ['gastronomia-01', 'Camarões servidos em colheres de degustação'],
+  ['gastronomia-02', 'Prato de carne com arroz e molho'],
+  ['gastronomia-03', 'Entrada de salmão servida em prato branco'],
+  ['gastronomia-04', 'Petiscos em copinhos sobre bandeja espelhada'],
+  ['gastronomia-05', 'Entrada cremosa servida em copo com torrada'],
+  ['gastronomia-06', 'Sobremesas servidas em copinhos'],
+  ['gastronomia-07', 'Medalhão com batatas e cebola crocante'],
+];
+
+const depoimentos = [
+  { id: 1, nome: 'Gisele Tartuce', curto: 'Gisele', frases: ['Festa incrível realizada com o maior sucesso.', 'Atendimento impecável desde a primeira reunião até às demais.', 'Super recomendo o espaço e toda a equipe para uma festa que ficará na memória.'] },
+  { id: 2, nome: 'Claudia Bonomi', curto: 'Claudia', frases: ['Fiz a minha festa no espaço Fairbanks e foi a melhor escolha que poderia ter feito.', 'Desde o primeiro atendimento feito pelo Felipe foi primoroso.', 'A Dory, produtora, é extremamente eficiente.'] },
+  { id: 3, nome: 'Denise Vieira', curto: 'Denise', frases: ['Decoração linda e versátil, que permite adaptar o espaço ao estilo da festa!', 'Atendimento e assessoria excelentes durante todo o evento, além de comidas e drinks de alta qualidade.', 'Ótima localização!', 'Para nós, foi tudo perfeito. Tudo impecável!'] },
+];
+
+const faq = [
+  ['Quais tipos de eventos corporativos podem ser realizados no Fairbanks?', 'O espaço recebe diferentes formatos, como convenções, treinamentos, workshops, palestras, lançamentos, apresentações, confraternizações e premiações.'],
+  ['É possível personalizar o ambiente de acordo com o evento?', 'Sim. A montagem e a ambientação podem ser adaptadas à proposta, ao formato e às necessidades de cada empresa.'],
+  ['O Fairbanks oferece estrutura audiovisual?', 'Sim. O espaço conta com som, iluminação e vídeo mapping para complementar a realização do evento.'],
+  ['O espaço oferece serviços de gastronomia?', 'Sim. O Fairbanks possui cozinha e buffet próprios, com opções gastronômicas para diferentes propostas de evento.'],
+  ['Como saber se o espaço comporta o número de convidados da minha empresa?', 'A capacidade varia conforme a montagem e o formato do evento. Nossa equipe pode avaliar a proposta e indicar a melhor configuração.'],
+  ['Como solicitar uma proposta comercial?', 'Preencha o formulário com as principais informações do seu evento. Nossa equipe entrará em contato para entender suas necessidades e apresentar uma proposta.'],
+];
+
+// proporção real de cada foto da galeria (largura/altura) + descrição
+const galeria = [
+  ['galeria-01', '4/3', 'Jantar corporativo com mesas postas e projeção nas paredes'],
+  ['galeria-02', '4/3', 'Lounge branco, mesas postas e telão azul'],
+  ['galeria-03', '16/9', 'Plateia e lounge montados diante do telão de um evento de tecnologia'],
+  ['galeria-04', '4/3', 'Mesas redondas com iluminação verde em um evento de empresa'],
+  ['galeria-05', '4/3', 'Fórum com palco, poltronas e plateia'],
+  ['galeria-06', '4/3', 'Workshop com mesas redondas e projeção'],
+  ['galeria-07', '4/3', 'Encontro com palco, cadeiras e projeção na parede'],
+  ['galeria-08', '16/9', 'Plateia e mesas postas vistas do mezanino'],
+  ['galeria-09', '16/10', 'Lounge e mesas de apresentação em um evento de distribuição'],
+];
+---
+
+<Base
+  title="Eventos corporativos | Espaço Fairbanks"
+  description="Eventos corporativos no Espaço Fairbanks, na Vila Olímpia (SP): convenções, treinamentos, lançamentos e confraternizações com gastronomia, bar e estrutura completa."
+  ogImage={`${fotos}/hero.webp`}
+  canonical={canonical}
+  favicon={`${cdn}/favicon.webp`}
+  appleTouchIcon={`${cdn}/apple-touch-icon.webp`}
+  hideWhatsApp={true}
+>
+  <Fragment slot="head">
+    <meta name="theme-color" content="#140510" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500&family=Noto+Serif:ital,wght@0,300;0,400;1,300;1,600&display=swap" rel="stylesheet" />
+  </Fragment>
+
+
+<!-- ===================== CABEÇALHO ===================== -->
+<header class="topo-site" id="cabecalho">
+  <div class="wrap topo-wrap">
+    <a href="#topo" class="marca">
+      <img src={`${cdn}/logo-fairbanks.svg`} alt="Espaço Fairbanks" width="358" height="84">
+    </a>
+  </div>
+</header>
+
+<main>
+
+<!-- ===================== HERO ===================== -->
+<section id="topo" class="hero" aria-labelledby="hero-titulo">
+  <div class="hero-midia">
+    <img src={`${fotos}/hero.webp`} alt="Salão do Espaço Fairbanks com palco, cadeiras em auditório e telão de boas-vindas" fetchpriority="high">
+  </div>
+  <div class="hero-luz" aria-hidden="true"></div>
+  <div class="hero-veu" aria-hidden="true"></div>
+  <span class="arco-hero-topo" aria-hidden="true"></span>
+  <svg class="arco arco-hero-b" viewBox="0 0 400 400" aria-hidden="true"><path d="M0 1 A399 399 0 0 1 399 400" pathLength="1" vector-effect="non-scaling-stroke"/></svg>
+
+  <div class="wrap hero-conteudo">
+    <h1 id="hero-titulo">
+      <span class="linha linha-forte"><span>Seu próximo<br class="quebra-mobile"> evento corporativo</span></span>
+      <span class="linha linha-leve"><span>começa no<br class="quebra-mobile"> lugar certo</span></span>
+    </h1>
+    <span class="traco-dourado" aria-hidden="true"></span>
+    <p class="hero-sub">Um espaço completo para fortalecer sua marca e realizar grandes encontros</p>
+    <a href="#contato" class="btn btn-primario">Quero conhecer o Fairbanks</a>
+  </div>
+</section>
+
+<!-- ===================== SOBRE ===================== -->
+<section id="sobre" class="secao">
+  <div class="wrap sobre-grid">
+    <div class="sobre-texto">
+      <h2><span class="t-destaque">Há quase 20 anos</span><span class="t-leve">recebendo empresas</span></h2>
+      <p class="texto texto-completo">Desde 2007, o Espaço Fairbanks recebe<br class="quebra-desktop"> eventos sociais e corporativos em um dos endereços<br class="quebra-desktop"> mais privilegiados da Vila Olímpia, em São Paulo.</p>
+      <p class="texto texto-completo">Com uma equipe experiente, estrutura versátil<br class="quebra-desktop"> e soluções personalizadas, facilitamos a organização<br class="quebra-desktop"> de eventos empresariais de diferentes formatos.<br class="quebra-desktop"> Do planejamento à realização, você conta com um<br class="quebra-desktop"> parceiro preparado para cuidar de cada detalhe.</p>
+      <p class="texto texto-resumo">Desde 2007 na Vila Olímpia,<br> em São Paulo, o Espaço Fairbanks<br> cuida de cada detalhe do evento<br> da sua empresa, do planejamento<br> à realização.</p>
+    </div>
+    <div class="sobre-midia">
+      <div class="sobre-arco">
+        <div class="arco-moldura"><img src={`${fotos}/sobre-01.webp`} alt="Salão com mesas redondas, palco e telão montados para um encontro de vendas" loading="lazy"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TIPOS DE EVENTOS ===================== -->
+<section id="tipos" class="secao tipos-corporativos" aria-labelledby="tipos-titulo">
+  <div class="wrap">
+    <div class="tipos-cab">
+      <h2 id="tipos-titulo"><span class="t-leve">Um espaço para diferentes</span><span class="t-destaque">objetivos e ocasiões</span></h2>
+      <p class="texto">Encontre o formato ideal para construir os relacionamentos da sua empresa.</p>
+    </div>
+    <ul class="tipos-grade">
+      {tipos.map((t) => (
+        <li class="tipo-card">
+          <img src={`${fotos}/${t.img}.webp`} alt={t.alt} style={`object-position:${t.pos}`} loading="lazy">
+          <div class="tipo-corpo">
+            <h3>{t.titulo}</h3>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== INFRAESTRUTURA ===================== -->
+<section id="infraestrutura" class="secao">
+  <div class="wrap">
+    <div class="cabecalho-dividido">
+      <h2><span class="t-leve">Tudo o que sua empresa precisa</span><span class="t-destaque">em um só lugar</span></h2>
+      <p class="texto">Conte com uma estrutura com recursos<br class="quebra-mobile"> que acompanham as necessidades do seu&nbsp;evento.</p>
+    </div>
+    <div class="estrutura-grid" data-estrutura>
+      <div class="estrutura-lista">
+        {infra.map((i, n) => (
+          <button type="button" class:list={['estrutura-item', n === 0 && 'ativo']} aria-pressed={n === 0 ? 'true' : 'false'}>{i.nome}</button>
+        ))}
+      </div>
+      <div class="estrutura-tela">
+        {infra.map((i, n) => (
+          <img class:list={[n === 0 && 'ativa']} src={`${fotos}/${i.img}.webp`} alt={i.alt} loading="lazy">
+        ))}
+      </div>
+    </div>
+    <!-- versão do celular: acordeão -->
+    <div class="estrutura-acordeao" data-acordeao>
+      {infra.map((i, n) => (
+        <div class:list={['ac-item', n === 0 && 'aberto']}>
+          <button type="button" class="ac-botao" aria-expanded={n === 0 ? 'true' : 'false'} aria-controls={`ac-${n + 1}`}>{i.nome}</button>
+          <div class="ac-corpo" id={`ac-${n + 1}`}><div><img src={`${fotos}/${i.img}.webp`} alt={i.alt} loading="lazy"></div></div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PARALLAX ===================== -->
+<section id="paralax-1" class="janela-fixa" aria-label="Lounge diante da projeção panorâmica do salão">
+  <img src={`${fotos}/parallax-01.webp`} alt="Lounge branco diante da projeção panorâmica nas paredes do salão" loading="lazy" data-janela>
+</section>
+
+<!-- ===================== GASTRONOMIA ===================== -->
+<section id="gastronomia" class="secao" data-pilha>
+  <div class="wrap gastro-grid">
+    <div class="gastro-texto">
+      <h2><span class="t-leve">Gastronomia</span><span class="t-destaque">para receber bem</span></h2>
+      <p class="texto">Cozinha e buffet próprios, com opções<br class="quebra-mobile"> para diferentes<br class="quebra-desktop"> formatos de evento.</p>
+      <div class="gastro-ctrl">
+        <button type="button" class="seta" data-ant aria-label="Foto anterior"><svg viewBox="0 0 20 20"><path d="M12.5 4l-6 6 6 6"/></svg></button>
+        <span class="gastro-cont" aria-live="polite">01 / 07</span>
+        <button type="button" class="seta" data-prox aria-label="Próxima foto"><svg viewBox="0 0 20 20"><path d="M7.5 4l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+    <div class="gastro-pilha">
+      {gastronomia.map(([img, alt]) => (
+        <figure class="gastro-carta"><img src={`${fotos}/${img}.webp`} alt={alt} loading="lazy"></figure>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PARALLAX 2 + FEEDBACK ===================== -->
+<div class="foto-continua" data-foto-continua>
+<div class="foto-continua-fundo" aria-hidden="true">
+  <img class="nitida" src={`${fotos}/parallax-02.webp`} alt="" loading="lazy">
+  <img class="desfocada" src={`${fotos}/parallax-02.webp`} alt="" loading="lazy">
+  <div class="foto-continua-veu"></div>
+</div>
+
+<section id="paralax-2" class="janela-vazia" role="img" aria-label="Plateia montada diante do telão"></section>
+
+<section id="depoimentos">
+  <div class="wrap depo-wrap">
+    <h2 class="visualmente-oculto">Depoimentos</h2>
+    <span class="aspas" aria-hidden="true">“</span>
+    <div class="depo-palco">
+      {depoimentos.map((d, n) => (
+        <figure class:list={['depo', n === 0 && 'ativo']} id={`depo-${d.id}`} role="tabpanel" aria-labelledby={`tab-depo-${d.id}`}>
+          <blockquote><p>{d.frases.map((f, i) => (<Fragment><span class="frase">{f}</span>{i < d.frases.length - 1 ? ' ' : ''}</Fragment>))}</p></blockquote>
+          <figcaption>{d.nome}</figcaption>
+        </figure>
+      ))}
+    </div>
+    <div class="depo-nav" role="tablist" aria-label="Escolha um depoimento">
+      {depoimentos.map((d, n) => (
+        <button type="button" role="tab" id={`tab-depo-${d.id}`} aria-controls={`depo-${d.id}`} aria-selected={n === 0 ? 'true' : 'false'} tabindex={n === 0 ? undefined : -1}>{d.curto}</button>
+      ))}
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ===================== PERGUNTAS FREQUENTES ===================== -->
+<section id="faq" class="secao" aria-labelledby="faq-titulo">
+  <div class="wrap faq-wrap">
+    <h2 id="faq-titulo"><span class="t-leve">Tire suas dúvidas sobre</span><span class="t-destaque">eventos corporativos</span></h2>
+    <div class="faq-lista">
+      {faq.map(([pergunta, resposta]) => (
+        <details class="faq-item" name="faq">
+          <summary>{pergunta}</summary>
+          <p>{resposta}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- ===================== GALERIA ===================== -->
+<section id="galeria" class="galeria" aria-labelledby="galeria-titulo">
+  <div class="galeria-pin">
+    <div class="galeria-fixo">
+      <div class="wrap galeria-cabecalho">
+        <div class="cabecalho-dividido">
+          <h2 id="galeria-titulo"><span class="t-destaque">Veja eventos</span><span class="t-leve">realizados no Fairbanks</span></h2>
+          <p class="texto">Explore diferentes possibilidades<br class="quebra-desktop quebra-mobile"> para o próximo encontro da sua empresa.</p>
+        </div>
+      </div>
+      <div class="galeria-trilho" data-galeria>
+        {galeria.map(([img, ar, alt]) => (
+          <button type="button" class="galeria-item" data-grupo="galeria" style={`--ar:${ar}`}><img src={`${fotos}/${img}.webp`} alt={alt} loading="lazy"></button>
+        ))}
+      </div>
+      <!-- celular: fotos no formato stories (passam sozinhas; toque à direita avança, à esquerda volta, segurar pausa) -->
+      <div class="galeria-story" data-story role="region" aria-label="Fotos de eventos realizados">
+        <div class="story-barras" aria-hidden="true">{galeria.map(() => (<span><i></i></span>))}</div>
+        {galeria.map(([img, , alt], n) => (
+          <img class:list={['story-foto', n === 0 && 'ativa']} src={`${fotos}/${img}.webp`} alt={alt} style="object-position:50% 50%" loading="lazy">
+        ))}
+        <button type="button" class="story-zona story-ant" aria-label="Foto anterior"></button>
+        <button type="button" class="story-zona story-prox" aria-label="Próxima foto"></button>
+      </div>
+      <div class="wrap">
+        <div class="galeria-progresso" aria-hidden="true"><span></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FORMULÁRIO ===================== -->
+<section id="contato" class="secao">
+  <div class="contato-fundo" aria-hidden="true"><img src={`${fotos}/formulario.webp`} alt="" loading="lazy"></div>
+  <svg class="arco arco-contato" viewBox="0 0 400 400" aria-hidden="true"><path d="M1 0 A399 399 0 0 0 400 399" pathLength="1" vector-effect="non-scaling-stroke"/></svg>
+  <div class="wrap contato-grid">
+    <div class="contato-intro">
+      <h2><span class="t-destaque">Vamos planejar</span><span class="t-leve">seu próximo evento corporativo?</span></h2>
+      <p class="texto">Compartilhe suas ideias. Nossa equipe<br class="quebra-desktop quebra-mobile"> ajudará a encontrar a melhor&nbsp;solução.</p>
+    </div>
+
+    <FormContato
+      preset="corporativo"
+      tipoPadrao="Evento Corporativo"
+      botao="Solicitar proposta"
+      placeholderDetalhes="Conte o que sua empresa está planejando"
+      textoSucesso="Recebemos os seus dados. Nossa equipe entrará em contato em breve para conversar sobre o seu evento."
+    />
+  </div>
+</section>
+
+</main>
+
+<!-- ===================== RODAPÉ ===================== -->
+<footer class="rodape">
+  <div class="wrap rodape-wrap">
+    <img src={`${cdn}/logo-fairbanks.svg`} alt="Espaço Fairbanks" width="358" height="84">
+    <p class="rodape-direitos">Copyright © 2027 Fairbanks - Todos os direitos reservados</p>
+    <p class="rodape-credito">Desenvolvido por <a class="rodape-dmove" href="https://dmove.com.br" target="_blank" rel="noopener"><img src={`${cdn}/logo-dmove.webp`} alt="Dmove" width="600" height="134" loading="lazy"></a></p>
+  </div>
+</footer>
+
+<!-- lightbox da galeria -->
+<dialog class="lightbox" id="lightbox" aria-label="Galeria de fotos">
+  <div class="lightbox-corpo">
+    <img src="" alt="">
+    <button type="button" class="lb-btn lb-fechar" aria-label="Fechar galeria"><svg viewBox="0 0 20 20"><path d="M4 4l12 12M16 4L4 16"/></svg></button>
+    <button type="button" class="lb-btn lb-ant" aria-label="Foto anterior"><svg viewBox="0 0 20 20"><path d="M12.5 4l-6 6 6 6"/></svg></button>
+    <button type="button" class="lb-btn lb-prox" aria-label="Próxima foto"><svg viewBox="0 0 20 20"><path d="M7.5 4l6 6-6 6"/></svg></button>
+    <p class="lb-contador" aria-live="polite"></p>
+  </div>
+</dialog>
+
+  <script>
+    import '../scripts/debutantes.js';
+  </script>
+</Base>
